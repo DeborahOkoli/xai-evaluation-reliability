@@ -1,0 +1,207 @@
+{
+ "version": 2,
+ "acc": {
+  "breast_cancer/lightgbm": 0.967,
+  "breast_cancer/mlp": 0.95,
+  "cmapss/lightgbm": 0.957,
+  "cmapss/mlp": 0.958,
+  "digits/lightgbm": 0.979,
+  "digits/mlp": 0.955
+ },
+ "undefined_faithcorr": {
+  "cmapss/mlp/zero": 12000,
+  "digits/lightgbm/zero": 1,
+  "digits/lightgbm/mean": 1,
+  "digits/lightgbm/sample": 1,
+  "digits/mlp/zero": 3,
+  "digits/mlp/mean": 3,
+  "digits/mlp/sample": 3
+ },
+ "n_cells_total": 36,
+ "invalid_cells": [
+  "cmapss/mlp/FaithCorr/zero"
+ ],
+ "uninformative_runs": {
+  "cmapss/mlp/Deletion/zero": 5,
+  "cmapss/mlp/FaithCorr/zero": 10
+ },
+ "n_cells_valid": 35,
+ "mean_top1_by_n": {
+  "10": 0.89,
+  "25": 0.92,
+  "50": 0.937,
+  "100": 0.948,
+  "150": 0.955
+ },
+ "curves": {
+  "Deletion": [
+   [
+    10,
+    0.864
+   ],
+   [
+    25,
+    0.897
+   ],
+   [
+    50,
+    0.917
+   ],
+   [
+    100,
+    0.932
+   ],
+   [
+    150,
+    0.937
+   ]
+  ],
+  "FaithCorr": [
+   [
+    10,
+    0.917
+   ],
+   [
+    25,
+    0.944
+   ],
+   [
+    50,
+    0.957
+   ],
+   [
+    100,
+    0.966
+   ],
+   [
+    150,
+    0.973
+   ]
+  ]
+ },
+ "min_n": {
+  "10": 24,
+  "25": 3,
+  "50": 2,
+  "100": 0,
+  "150": 1,
+  "never": 5
+ },
+ "n_lt90_at_25": 8,
+ "n_lt90_at_150": 6,
+ "seed_winner_differs": [
+  15,
+  345
+ ],
+ "cells_where_some_run_changes_winner": [
+  7,
+  35
+ ],
+ "ci_excludes_zero_heldout": {
+  "25": [
+   251,
+   345
+  ],
+  "50": [
+   273,
+   345
+  ],
+  "150": [
+   292,
+   342
+  ]
+ },
+ "ci_favours_ref_heldout": {
+  "25": [
+   248,
+   345
+  ],
+  "50": [
+   271,
+   345
+  ],
+  "150": [
+   288,
+   342
+  ]
+ },
+ "winner_table": {
+  "breast_cancer/lightgbm/Deletion": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "Occlusion"
+  },
+  "breast_cancer/lightgbm/FaithCorr": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "KernelSHAP"
+  },
+  "breast_cancer/mlp/Deletion": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "KernelSHAP"
+  },
+  "breast_cancer/mlp/FaithCorr": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "Occlusion"
+  },
+  "cmapss/lightgbm/Deletion": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "KernelSHAP"
+  },
+  "cmapss/lightgbm/FaithCorr": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "Occlusion"
+  },
+  "cmapss/mlp/Deletion": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "KernelSHAP"
+  },
+  "cmapss/mlp/FaithCorr": {
+   "zero": "invalid",
+   "mean": "Occlusion",
+   "sample": "Occlusion"
+  },
+  "digits/lightgbm/Deletion": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "Occlusion"
+  },
+  "digits/lightgbm/FaithCorr": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "Occlusion"
+  },
+  "digits/mlp/Deletion": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "Occlusion"
+  },
+  "digits/mlp/FaithCorr": {
+   "zero": "LIME",
+   "mean": "Occlusion",
+   "sample": "Occlusion"
+  }
+ },
+ "winner_changes_with_baseline": [
+  11,
+  12
+ ],
+ "metric_disagree": [
+  4,
+  17
+ ],
+ "n_decomposition_combos": 11,
+ "variance_share_mean": {
+  "method": 0.259,
+  "baseline": 0.078,
+  "run": 0.035,
+  "method_x_baseline": 0.519,
+  "method_x_run": 0.028,
+  "other": 0.081
+ }
+}

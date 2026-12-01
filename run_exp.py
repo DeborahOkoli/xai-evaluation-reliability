@@ -121,7 +121,7 @@ def main(dataset, model, seed):
                     k = int(np.ceil(f * d)); Xd[j, order[:k]] = base[order[:k]]
                 S[mi, i, b, 0] = np.mean(p0 - proba(Xd)[:, c])
                 sums = np.array([a[s].sum() for s in subsets])
-                if sums.std() < 1e-12 or drops_fc.std() < 1e-12: S[mi, i, b, 1] = 0.0
+                if sums.std() < 1e-12 or drops_fc.std() < 1e-12: S[mi, i, b, 1] = np.nan   # undefined correlation
                 else: S[mi, i, b, 1] = np.corrcoef(sums, drops_fc)[0, 1]
     np.savez_compressed(f"{OUT}/scores_{dataset}_{model}_{seed}.npz", S=S, acc=acc,
                         methods=METHODS, baselines=BASELINES, d=d, n_pool=len(Xp))

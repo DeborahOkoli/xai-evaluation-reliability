@@ -17,12 +17,11 @@ The study has two parts:
 | `Review1_Extraction_Form.xlsx` | Full-text decisions and extraction codes for every study, with the coding rules. The column "In extraction sample" marks the random 60. |
 | `train_FD001.txt` | NASA C-MAPSS FD001 training data used in the experiment. |
 | `run_exp.py` | Runs the experiment: 3 datasets × 2 models × 4 attribution methods × 2 metrics × 3 baselines × 10 seeds. |
-| `analyze_exp.py` | Summarises the experiment: changes in the winner, top-1 agreement vs sample size, variance decomposition and bootstrap CIs. |
-| `exp_results.json` | Summary numbers reported in the paper. |
+| `analyze_v2.py` | **Analysis used in the paper.** Treats undefined faithfulness correlations as missing, uses a leave-one-run-out reference winner, and computes bootstrap CIs on a held-out run for a pair of methods chosen from the other runs. Outputs `*_v2` files. |
+| `analyze_exp.py` | First version of the analysis (kept for transparency; superseded by `analyze_v2.py`). |
+| `exp_results_v2.json` | Summary numbers reported in the paper. `exp_results.json` and the files without `_v2` come from the first analysis. |
 | `full_pool_scores.csv` | Mean score of each method for every dataset, model, metric, baseline and seed. |
 | `stability.csv`, `min_n.csv`, `variance_decomposition.csv` | Intermediate results behind the figures. |
-| `results/` | Raw per-example scores for all 60 runs (one `.npz` file per dataset, model and seed), as used in the paper. |
-| `rerun_shap051/` | Summary outputs from an independent rerun on macOS with shap 0.51.0. |
 
 ## Reproducing the experiment
 
@@ -31,7 +30,7 @@ Data: Breast Cancer Wisconsin and Digits come with scikit-learn. `train_FD001.tx
 ```bash
 pip install lightgbm shap lime scikit-learn pandas numpy
 python -c "import run_exp; run_exp.run_all()"   # about 1 hour on a laptop; writes results/
-python analyze_exp.py                            # writes exp_results.json and the CSV files
+python analyze_v2.py results .                   # writes exp_results_v2.json and the *_v2 CSV files
 ```
 
 Versions used for the paper: Python 3.13, scikit-learn 1.9.1, LightGBM 4.7.0, shap 0.54.1, lime 0.2.0.1, numpy 2.5.3 and pandas 3.0.5.
@@ -47,3 +46,9 @@ Random sampling used seed 2026 at both stages. In the first stage, a 15.7% strat
 ## License
 
 Code: MIT. Data files: CC BY 4.0.
+
+## Note on randomness
+
+Each of the 10 runs uses its own seed, which controls the train/test split, model training, explainer sampling and the explained examples together. Differences between runs therefore measure combined run-to-run variation, not the effect of any single source of randomness.
+
+In `run_exp.py`, an undefined faithfulness correlation is now stored as `NaN`. The raw files in `results/` were produced by an earlier version that stored such values as `0.0`; `analyze_v2.py` converts these to missing values.
